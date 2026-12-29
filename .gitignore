@@ -1,0 +1,24 @@
+# data and weights
+dataset/
+dataset_removed/
+calib*/
+calib*.txt
+runs/
+out*/
+models/
+*.jpg
+*.zip
+*.pt
+*.onnx
+*.rknn
+*_openvino_model/
+
+# hybrid.py intermediates
+*.quantization.cfg
+*.model
+*.data
+
+# environments
+.venv/
+__pycache__/
+.env

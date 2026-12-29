@@ -1,0 +1,37 @@
+[project]
+name = "yolo-train"
+version = "0.1.0"
+description = "Fine-tuning YOLO for Frigate on the Radeon 890M (gfx1150) iGPU"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "ultralytics>=8.4",
+    "torch==2.11.0+rocm7.13.0",
+    "torchvision==0.26.0+rocm7.13.0",
+    # torch pulls these from the AMD index; uv applies index sources to direct
+    # dependencies only, so they have to be listed here
+    "rocm[libraries]==7.13.0",
+    "rocm-sdk-core==7.13.0",
+    "rocm-sdk-libraries-gfx1150==7.13.0",
+    "triton==3.6.0+rocm7.13.0",
+    "opencv-python-headless",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+# ultralytics pulls GUI OpenCV, which needs libGL on a headless server
+override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[tool.uv.sources]
+torch = { index = "rocm-gfx1150" }
+torchvision = { index = "rocm-gfx1150" }
+rocm = { index = "rocm-gfx1150" }
+rocm-sdk-core = { index = "rocm-gfx1150" }
+rocm-sdk-libraries-gfx1150 = { index = "rocm-gfx1150" }
+triton = { index = "rocm-gfx1150" }
+pytorch-triton-rocm = { index = "rocm-gfx1150" }
+
+[[tool.uv.index]]
+name = "rocm-gfx1150"
+url = "https://repo.amd.com/rocm/whl/gfx1150/"
+explicit = true

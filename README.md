@@ -4,6 +4,10 @@ Narzędzia do zbudowania własnego zbioru treningowego z klatek Frigate, delikat
 douczenia modelu YOLO26 i skompilowania go do `.rknn` z kwantyzacją hybrydową dla
 NPU w RK3588 (Orange Pi 5, Rock 5B i podobne).
 
+Cały proces i wyniki opisuje artykuł
+[Własny model YOLO26 dla Frigate na NPU Orange Pi 5](https://iot.slawi.eu/pl/posts/yolo26-frigate-orange-pi-5/)
+([English version](https://iot.slawi.eu/posts/yolo26-frigate-orange-pi-5/)).
+
 ## Wymagania
 
 - [uv](https://docs.astral.sh/uv/). Każdy skrypt ma zależności w nagłówku

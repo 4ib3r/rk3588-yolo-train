@@ -139,3 +139,7 @@ Model bez douczenia (80 klas COCO) używa `labelmap_path: /labelmap/coco-80.txt`
 | `Dataset images not found` w Colabie | `path: .` jest liczone od katalogu roboczego | `dataset.yaml` bez klucza `path` |
 | score 1.44 po kwantyzacji | wspólna skala INT8 dla ramek i score'ów | `hybrid.py` zamiast zwykłego INT8 |
 | `unusable output shape (1, 300, 6)` | YOLO26 ma głowicę end-to-end | `export_onnx.py` wyłącza `end2end` |
+
+## Licencja
+
+[AGPL-3.0](LICENSE), tak jak `ultralytics`, z którego korzystają skrypty.
